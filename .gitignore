@@ -1,0 +1,25 @@
+.superpowers/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.cache/
+data/
+.demo-repo/
+.vercel
+.env*
+
+# OS junk
+.DS_Store
+
+# Node / frontend tooling
+node_modules/
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# AI assistant local folders (not part of source)
+.agents/
+.claude/
+agent/
+skills-lock.json

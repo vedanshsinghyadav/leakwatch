@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+:root {
+  --lw-n0: #ffffff;
+  --lw-n100: #fafafa;
+  --lw-n200: #f4f4f5;
+  --lw-n300: #e4e4e7;
+  --lw-n400: #d4d4d8;
+  --lw-n500: #a1a1ab;
+  --lw-n600: #71717b;
+  --lw-n700: #52525c;
+  --lw-n800: #3f3f48;
+  --lw-n900: #27272a;
+  --lw-n950: #09090b;
+
+  --lw-blue: #2559ed;
+  --lw-indigo: #06093a;
+  --lw-cyan: #4cc6eb;
+  --lw-lavender: #c7b5f8;
+
+  --lw-status-active: #dc2626;
+  --lw-status-zombie: #d97706;
+  --lw-status-clean: #16a34a;
+  --lw-status-info: #2559ed;
+
+  --lw-font-sans: 'Satoshi', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --lw-font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    font-family: var(--lw-font-sans);
+    background-color: var(--lw-n200);
+    color: var(--lw-n950);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--lw-n200);
+    color: var(--lw-n950);
+    overflow-x: clip;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp,
+  .font-mono {
+    font-family: var(--lw-font-mono);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--lw-blue);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle micro-dot grid textures matching Lighter design system */
+.lw-dot-grid {
+  background-image: radial-gradient(rgba(39, 39, 42, 0.085) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.lw-dot-grid-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Signature cobalt-indigo-cyan-lavender mesh gradients */
+.lw-mesh-showcase {
+  background-color: #06093a;
+  background-image:
+    radial-gradient(110% 90% at 8% 12%, rgba(199, 181, 248, 0.85) 0%, rgba(199, 181, 248, 0) 52%),
+    radial-gradient(85% 85% at 52% 0%, rgba(76, 198, 235, 0.9) 0%, rgba(76, 198, 235, 0) 58%),
+    radial-gradient(90% 95% at 92% 72%, rgba(37, 89, 237, 0.95) 0%, rgba(6, 9, 58, 0.95) 70%);
+}
+
+.lw-mesh-impact {
+  background-color: #06093a;
+  background-image:
+    radial-gradient(85% 75% at 80% 10%, rgba(199, 181, 248, 0.45) 0%, transparent 55%),
+    radial-gradient(95% 85% at 15% 95%, rgba(76, 198, 235, 0.72) 0%, transparent 62%),
+    linear-gradient(145deg, #06093a 0%, #1534a8 52%, #2559ed 100%);
+}
+
+.lw-mesh-process {
+  background-color: #2559ed;
+  background-image:
+    radial-gradient(90% 80% at 12% 10%, rgba(76, 198, 235, 0.92) 0%, transparent 55%),
+    radial-gradient(85% 85% at 92% 18%, rgba(199, 181, 248, 0.88) 0%, transparent 55%),
+    radial-gradient(90% 85% at 24% 96%, rgba(6, 9, 58, 0.96) 0%, transparent 62%),
+    linear-gradient(135deg, #1d4ed8 0%, #06093a 100%);
+}
+
+.lw-mesh-cta {
+  background-color: #06093a;
+  background-image:
+    radial-gradient(80% 90% at 96% 45%, rgba(199, 181, 248, 0.92) 0%, transparent 58%),
+    radial-gradient(90% 80% at 36% 105%, rgba(76, 198, 235, 0.85) 0%, transparent 60%),
+    linear-gradient(130deg, #06093a 0%, #16339e 48%, #2559ed 100%);
+}
+
+/* Smooth hover text slide-up pill button */
+.lw-btn-slide {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  height: 1.25em;
+  line-height: 1.25em;
+}
+
+.lw-btn-slide-inner {
+  display: flex;
+  flex-direction: column;
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.group:hover .lw-btn-slide-inner,
+.group:focus-visible .lw-btn-slide-inner {
+  transform: translateY(-50%);
+}
+
+/* Continuous marquee */
+@keyframes lw-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.lw-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: lw-marquee 30s linear infinite;
+}
+
+.lw-marquee-wrap:hover .lw-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--lw-n200);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 9999px;
+  border: 2px solid var(--lw-n200);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1ab;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .group:hover .lw-btn-slide-inner,
+  .group:focus-visible .lw-btn-slide-inner {
+    transform: none;
+  }
+  .lw-marquee-track {
+    animation: none;
+  }
+}
